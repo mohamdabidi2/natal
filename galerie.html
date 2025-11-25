@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galerie | NATAL SARL</title>
+    <meta
+      name="description"
+      content="Explorez la galerie photo des ateliers et créations textiles de NATAL SARL : robes, vêtements masculins, impressions et production."
+    />
+    <link rel="icon" href="https://www.svgrepo.com/show/343463/thread.svg" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#111827",
+              secondary: "#f8fafc",
+              accent: "#f97316",
+              slate: {
+                950: "#0f172a",
+              },
+            },
+            fontFamily: {
+              sans: ["'Inter'", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 20px 45px -20px rgba(15, 23, 42, 0.55)",
+              outline: "0 1px 0 rgba(255,255,255,0.7) inset",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.08), transparent 55%),
+          radial-gradient(circle at 85% 15%, rgba(15, 23, 42, 0.15), transparent 55%),
+          linear-gradient(180deg, #ffffff 0%, #f5f7fb 55%, #eef2f8 100%);
+      }
+
+      .nav-glass {
+        backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.86);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.4rem;
+        width: 100%;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+        background: linear-gradient(120deg, rgba(249, 115, 22, 0.9), rgba(15, 23, 42, 0.5));
+      }
+
+      .nav-link:is(:hover, :focus-visible)::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 0.55rem 1.35rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #f97316;
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(249, 115, 22, 0.28);
+      }
+
+      .hero-bg {
+        background-image: linear-gradient(
+            120deg,
+            rgba(15, 23, 42, 0.9),
+            rgba(15, 23, 42, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .gallery-grid {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+
+      .gallery-item {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .gallery-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 45px -22px rgba(15, 23, 42, 0.4);
+      }
+
+      .gallery-caption {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1.5rem;
+        background: linear-gradient(180deg, transparent 30%, rgba(15, 23, 42, 0.85));
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .gallery-item:hover .gallery-caption {
+        opacity: 1;
+      }
+
+      .section-shell {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-shell::before,
+      .section-shell::after {
+        content: "";
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(12px);
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .section-shell::before {
+        inset: 12% auto -30% 65%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+        transform: rotate(28deg);
+      }
+
+      .section-shell::after {
+        inset: auto -25% -30% auto;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(15, 23, 42, 0.12), transparent 70%);
+      }
+
+      .section-shell > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (max-width: 768px) {
+        .nav-link::after {
+          display: none;
+        }
+
+        .section-shell::before,
+        .section-shell::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="font-sans text-primary antialiased" data-page="gallery">
+    <header class="nav-glass fixed inset-x-0 top-0 z-40 shadow-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-lg font-semibold text-white shadow-soft"
+            >N</span
+          >
+          <div class="leading-tight">
+            <span class="block text-lg font-semibold uppercase tracking-wide"
+              >NATAL SARL</span
+            >
+            <span class="text-sm text-slate-500">Textiles &amp; habillement</span>
+          </div>
+        </a>
+        <nav>
+          <button
+            id="menu-toggle"
+            class="inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-amber-500 hover:text-amber-500 md:hidden"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+          <ul
+            id="primary-navigation"
+            class="absolute right-6 top-full hidden w-56 flex-col gap-2 rounded-2xl border border-white/40 bg-white/90 p-5 text-sm shadow-lg backdrop-blur md:static md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:border-none md:bg-transparent md:p-0 md:text-base md:shadow-none md:backdrop-blur-none"
+          >
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="home" href="index.html"
+                >Accueil</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="about" href="apropos.html"
+                >À propos</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0"
+                data-page="services"
+                href="produits.html"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="process" href="processus.html"
+                >Processus</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="gallery" href="galerie.html"
+                >Galerie</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="faq" href="faq.html"
+                >FAQ</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="contact" href="contact.html"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mt-24">
+      <section class="hero-bg relative overflow-hidden text-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950/65 via-slate-900/55 to-slate-900/30"></div>
+        <div class="relative mx-auto flex max-w-6xl flex-col gap-8 px-6 py-24 md:py-28">
+          <span
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/80"
+          >
+            Galerie
+          </span>
+          <div class="max-w-3xl space-y-5">
+            <h1 class="text-4xl font-semibold leading-tight md:text-5xl">
+              Un aperçu de nos ateliers et des collections réalisées.
+            </h1>
+            <p class="text-lg text-slate-100 md:text-xl">
+              Chaque projet est l’occasion de sublimer un univers de marque. Découvrez nos réalisations et l’atmosphère de
+              l’atelier NATAL SARL.
+            </p>
+          </div>
+          <p class="text-sm uppercase tracking-[0.4em] text-white/70">
+            Robes · Tailoring · Impressions · Production · Atelier
+          </p>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Univers féminin</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Robes &amp; pièces signature
+            </h2>
+            <p class="mx-auto max-w-3xl text-lg text-slate-600">
+              Des silhouettes pensées pour les collections prêt-à-porter, capsules premium et cérémonies.
+            </p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/18.png"
+                alt="Collection féminine 18"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 18</h3>
+                <p class="text-xs text-white/80">
+                  Robes sur mesure · Finitions premium · Élégance
+                </p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/20.png"
+                alt="Collection féminine 20"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 20</h3>
+                <p class="text-xs text-white/80">
+                  Imprimés exclusifs · Couleurs tendances
+                </p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/21.png"
+                alt="Collection féminine 21"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 21</h3>
+                <p class="text-xs text-white/80">Silhouettes modernes · Style contemporain</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/22.png"
+                alt="Collection féminine 22"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 22</h3>
+                <p class="text-xs text-white/80">
+                  Pièces signature · Créations uniques
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-secondary py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Univers masculin</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Tailoring &amp; casual chic
+            </h2>
+            <p class="mx-auto max-w-3xl text-lg text-slate-600">
+              Des pièces masculines au tombé parfait, avec une maîtrise des finitions premium.
+            </p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/1.png"
+                alt="Collection masculine 1"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 1</h3>
+                <p class="text-xs text-white/80">Vestes semi-entoilées · Boutons corozo · Poches main</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/2.png"
+                alt="Collection masculine 2"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 2</h3>
+                <p class="text-xs text-white/80">Popeline italienne · Col italien · Finitions main</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/3.png"
+                alt="Collection masculine 3"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 3</h3>
+                <p class="text-xs text-white/80">Délavage laser · Renforts coutures · Broderies ton sur ton</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/4.png"
+                alt="Collection masculine 4"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 4</h3>
+                <p class="text-xs text-white/80">Tailoring premium · Coupes parfaites</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/5.png"
+                alt="Collection masculine 5"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 5</h3>
+                <p class="text-xs text-white/80">Chemises premium · Finitions soignées</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/6.png"
+                alt="Collection masculine 6"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 6</h3>
+                <p class="text-xs text-white/80">Casual chic · Style moderne</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/7.png"
+                alt="Collection masculine 7"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 7</h3>
+                <p class="text-xs text-white/80">Workwear · Durabilité · Confort</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/8.png"
+                alt="Collection masculine 8"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 8</h3>
+                <p class="text-xs text-white/80">Pantalons · Coupes ajustées</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/9.png"
+                alt="Collection masculine 9"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 9</h3>
+                <p class="text-xs text-white/80">Vestes · Style urbain</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/10.png"
+                alt="Collection masculine 10"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 10</h3>
+                <p class="text-xs text-white/80">Ensembles · Coordonnés parfaits</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/11.png"
+                alt="Collection masculine 11"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 11</h3>
+                <p class="text-xs text-white/80">Matières nobles · Qualité exceptionnelle</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/12.png"
+                alt="Collection masculine 12"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 12</h3>
+                <p class="text-xs text-white/80">Impressions exclusives · Design moderne</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/13.png"
+                alt="Collection masculine 13"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 13</h3>
+                <p class="text-xs text-white/80">Style contemporain · Élégance</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/14.png"
+                alt="Collection masculine 14"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 14</h3>
+                <p class="text-xs text-white/80">Prêt-à-porter · Collections saisonnières</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/15.png"
+                alt="Collection masculine 15"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 15</h3>
+                <p class="text-xs text-white/80">Collections premium · Excellence textile</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/16.png"
+                alt="Collection masculine 16"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 16</h3>
+                <p class="text-xs text-white/80">Finitions main · Détails soignés</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/17.png"
+                alt="Collection masculine 17"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 17</h3>
+                <p class="text-xs text-white/80">Créations uniques · Savoir-faire artisanal</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/collections/19.png"
+                alt="Collection masculine 19"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Collection 19</h3>
+                <p class="text-xs text-white/80">Pièces iconiques · Qualité exceptionnelle</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Atelier &amp; production</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Dans les coulisses de l’atelier NATAL SARL
+            </h2>
+            <p class="mx-auto max-w-3xl text-lg text-slate-600">
+              Découvrez notre environnement de travail : coupe, montage, finitions, contrôle et packaging.
+            </p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0855.JPG"
+                alt="Chaîne de production avec opérateur et machine de coupe"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Chaîne de production</h3>
+                <p class="text-xs text-white/80">Opérateur expérimenté · Machine Mack · Production en flux continu</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0856.JPG"
+                alt="Coupe de tissu et mise en plan"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Coupe de tissu</h3>
+                <p class="text-xs text-white/80">Mise en plan précise · Mesures millimétrées · Optimisation matière</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0857.JPG"
+                alt="Coupe de tissu sur table automatisée"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Coupe textile assistée</h3>
+                <p class="text-xs text-white/80">Table automatisée · Découpe multi-couches · Sécurité renforcée</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0861.JPG"
+                alt="Répartition des pièces et tickets de production"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Plan &amp; tickets</h3>
+                <p class="text-xs text-white/80">Organisation des pièces · Tickets de production · Traçabilité atelier</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0862.JPG"
+                alt="Machine utilisée pour la préparation et la couture"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Machines utilisées</h3>
+                <p class="text-xs text-white/80">Postes de préparation · Machines Brother · Outillage spécialisé</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0863.JPG"
+                alt="Vue générale des machines de production utilisées"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Machines en production</h3>
+                <p class="text-xs text-white/80">Parc machine complet · Lignes alignées · Cadence maîtrisée</p>
+              </figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img
+                src="assets/images/photos/IMG_0866.JPG"
+                alt="Postes de couture et machines Brother utilisées"
+                class="h-full w-full object-cover"
+              />
+              <figcaption class="gallery-caption">
+                <h3 class="text-lg font-semibold">Postes de couture</h3>
+                <p class="text-xs text-white/80">Machines Brother · Bobines prêtes · Précision des coutures</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-slate-950 py-20 text-white">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+            <div class="space-y-6">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/70">
+                Témoignage
+              </span>
+              <blockquote class="text-lg italic text-white/80">
+                « NATAL SARL est un partenaire rare : qualité constante, communication fluide, respect des délais. Chaque
+                collection est livrée comme promis, avec un niveau de finition que nos clients adorent. »
+              </blockquote>
+              <p class="text-xs uppercase tracking-[0.35em] text-white/60">
+                Directrice achats · Marque premium EU
+              </p>
+            </div>
+            <div class="card-outline card-surface bg-white/10 p-8 text-slate-900 shadow-soft">
+              <h3 class="text-2xl font-semibold text-slate-900">Prêts à créer quelque chose de remarquable ?</h3>
+              <p class="mt-4 text-sm text-slate-600">
+                Prenez rendez-vous pour découvrir l’atelier et préparer votre prochaine collection.
+              </p>
+              <a href="contact.html" class="mt-6 inline-flex rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-6 py-3 text-base font-semibold text-white shadow-soft transition hover:scale-105 hover:shadow-lg">
+                Contacter nos équipes
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 py-10 text-secondary">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-center md:flex-row md:items-center md:justify-between md:text-left">
+        <div>
+          <p class="text-lg font-semibold uppercase tracking-wide text-white">
+            NATAL SARL
+          </p>
+          <p class="text-sm text-white/70">
+            Route de Lamta Bouhjar · Monastir 5015 · Tunisie
+          </p>
+        </div>
+        <div class="space-y-2 text-sm text-white/70">
+          <a href="mailto:natal@topnet.tn" class="block transition hover:text-white">natal@topnet.tn</a>
+          <a href="tel:+21673434995" class="block transition hover:text-white">+216 73 434 995</a>
+        </div>
+        <p class="text-xs text-white/50">
+          © <span id="current-year"></span> NATAL SARL. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
+

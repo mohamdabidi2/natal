@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | NATAL SARL</title>
+    <meta
+      name="description"
+      content="Contactez NATAL SARL pour vos projets textiles : formulaire dédié, coordonnées complètes et localisation de l’atelier à Monastir."
+    />
+    <link rel="icon" href="https://www.svgrepo.com/show/343463/thread.svg" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#111827",
+              secondary: "#f8fafc",
+              accent: "#f97316",
+              slate: {
+                950: "#0f172a",
+              },
+            },
+            fontFamily: {
+              sans: ["'Inter'", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 20px 45px -20px rgba(15, 23, 42, 0.55)",
+              outline: "0 1px 0 rgba(255,255,255,0.7) inset",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.08), transparent 55%),
+          radial-gradient(circle at 85% 15%, rgba(15, 23, 42, 0.15), transparent 55%),
+          linear-gradient(180deg, #ffffff 0%, #f5f7fb 55%, #eef2f8 100%);
+      }
+
+      .nav-glass {
+        backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.86);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.4rem;
+        width: 100%;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+        background: linear-gradient(120deg, rgba(249, 115, 22, 0.9), rgba(15, 23, 42, 0.5));
+      }
+
+      .nav-link:is(:hover, :focus-visible)::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 0.55rem 1.35rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #f97316;
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(249, 115, 22, 0.28);
+      }
+
+      .hero-bg {
+        background-image: linear-gradient(
+            120deg,
+            rgba(15, 23, 42, 0.9),
+            rgba(15, 23, 42, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1517433367423-c7ecb90c5d63?auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .card-surface {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.75));
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 22px;
+      }
+
+      .card-outline {
+        position: relative;
+        border-radius: 24px;
+        isolation: isolate;
+      }
+
+      .card-outline::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(120deg, rgba(249, 115, 22, 0.65), rgba(15, 23, 42, 0.35));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+                mask-composite: exclude;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .section-shell {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-shell::before,
+      .section-shell::after {
+        content: "";
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(12px);
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .section-shell::before {
+        inset: 12% auto -30% 65%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+        transform: rotate(28deg);
+      }
+
+      .section-shell::after {
+        inset: auto -25% -30% auto;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(15, 23, 42, 0.12), transparent 70%);
+      }
+
+      .section-shell > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (max-width: 768px) {
+        .nav-link::after {
+          display: none;
+        }
+
+        .section-shell::before,
+        .section-shell::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="font-sans text-primary antialiased" data-page="contact">
+    <header class="nav-glass fixed inset-x-0 top-0 z-40 shadow-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-lg font-semibold text-white shadow-soft"
+            >N</span
+          >
+          <div class="leading-tight">
+            <span class="block text-lg font-semibold uppercase tracking-wide"
+              >NATAL SARL</span
+            >
+            <span class="text-sm text-slate-500">Textiles &amp; habillement</span>
+          </div>
+        </a>
+        <nav>
+          <button
+            id="menu-toggle"
+            class="inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-amber-500 hover:text-amber-500 md:hidden"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+          <ul
+            id="primary-navigation"
+            class="absolute right-6 top-full hidden w-56 flex-col gap-2 rounded-2xl border border-white/40 bg-white/90 p-5 text-sm shadow-lg backdrop-blur md:static md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:border-none md:bg-transparent md:p-0 md:text-base md:shadow-none md:backdrop-blur-none"
+          >
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="home" href="index.html"
+                >Accueil</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="about" href="apropos.html"
+                >À propos</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0"
+                data-page="services"
+                href="produits.html"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="process" href="processus.html"
+                >Processus</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="gallery" href="galerie.html"
+                >Galerie</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="faq" href="faq.html"
+                >FAQ</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="contact" href="contact.html"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mt-24">
+      <section class="hero-bg relative overflow-hidden text-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950/65 via-slate-900/55 to-slate-900/30"></div>
+        <div class="relative mx-auto flex max-w-6xl flex-col gap-8 px-6 py-24 md:py-28">
+          <span
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/80"
+          >
+            Contact
+          </span>
+          <div class="max-w-3xl space-y-5">
+            <h1 class="text-4xl font-semibold leading-tight md:text-5xl">
+              Parlons de votre prochaine collection textile.
+            </h1>
+            <p class="text-lg text-slate-100 md:text-xl">
+              Notre équipe projet est à votre écoute pour comprendre vos besoins, définir un planning et construire une
+              collaboration durable.
+            </p>
+          </div>
+          <div class="grid gap-4 text-sm md:grid-cols-3 md:text-base">
+            <div class="rounded-2xl border border-white/20 bg-white/10 p-5">
+              <p class="text-xs uppercase tracking-[0.3em] text-white/60">Téléphone</p>
+              <p class="mt-2 text-lg font-semibold text-white">
+                <a href="tel:+21673434995" class="hover:underline">+216 73 434 995</a>
+              </p>
+            </div>
+            <div class="rounded-2xl border border-white/20 bg-white/10 p-5">
+              <p class="text-xs uppercase tracking-[0.3em] text-white/60">Email</p>
+              <p class="mt-2 text-lg font-semibold text-white">
+                <a href="mailto:natal@topnet.tn" class="hover:underline">natal@topnet.tn</a>
+              </p>
+            </div>
+            <div class="rounded-2xl border border-white/20 bg-white/10 p-5">
+              <p class="text-xs uppercase tracking-[0.3em] text-white/60">Adresse</p>
+              <p class="mt-2 text-lg font-semibold text-white">
+                Route de Lamta Bouhjar, Monastir 5015
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+            <div class="card-outline card-surface p-8 shadow-soft">
+              <span class="badge">Formulaire</span>
+              <h2 class="mt-5 text-3xl font-semibold text-slate-950 md:text-4xl">
+                Dites-nous en plus sur votre projet
+              </h2>
+              <p class="mt-3 text-sm text-slate-600">
+                Nous répondons sous 24 heures ouvrées. Les informations partagées sont confidentielles.
+              </p>
+              <form class="mt-8 space-y-5">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700">Nom complet</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Votre nom"
+                    class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                    required
+                  />
+                </div>
+                <div class="grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700">E-mail</label>
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="vous@exemple.com"
+                      class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700">Téléphone</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder="+216 ..."
+                      class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700">Sujet</label>
+                  <input
+                    type="text"
+                    name="subject"
+                    placeholder="Projet de collection, demande d'information, etc."
+                    class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700">Message</label>
+                  <textarea
+                    name="message"
+                    rows="5"
+                    placeholder="Décrivez votre besoin..."
+                    class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+                    required
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-6 py-3 text-base font-semibold text-white shadow-soft transition hover:scale-105 hover:shadow-lg"
+                >
+                  Envoyer le message
+                </button>
+              </form>
+            </div>
+            <div class="space-y-6">
+              <div class="card-outline card-surface p-6 shadow-soft">
+                <h3 class="text-xl font-semibold text-slate-900">Coordonnées directes</h3>
+                <ul class="mt-4 space-y-4 text-sm text-slate-600">
+                  <li>
+                    <strong>Téléphone :</strong>
+                    <a href="tel:+21673434995" class="text-amber-500 hover:underline">+216 73 434 995</a>
+                  </li>
+                  <li>
+                    <strong>Email :</strong>
+                    <a href="mailto:natal@topnet.tn" class="text-amber-500 hover:underline">natal@topnet.tn</a>
+                  </li>
+                  <li>
+                    <strong>Adresse :</strong> Route de Lamta Bouhjar, Monastir 5015, Tunisie
+                  </li>
+                  <li><strong>Horaires :</strong> Lundi - Vendredi · 8h30 à 18h00</li>
+                </ul>
+              </div>
+              <div class="card-outline card-surface p-6 shadow-soft">
+                <h3 class="text-xl font-semibold text-slate-900">Documentation utile</h3>
+                <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                  <li class="flex items-center justify-between rounded-xl bg-white/70 px-4 py-3">
+                    <span>Guide de démarrage projet</span>
+                    <span class="text-amber-500">↗</span>
+                  </li>
+                  <li class="flex items-center justify-between rounded-xl bg-white/70 px-4 py-3">
+                    <span>Check-list tech pack</span>
+                    <span class="text-amber-500">↗</span>
+                  </li>
+                  <li class="flex items-center justify-between rounded-xl bg-white/70 px-4 py-3">
+                    <span>Conditions logistiques</span>
+                    <span class="text-amber-500">↗</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="card-outline card-surface p-6 shadow-soft text-sm text-slate-600">
+                <p>
+                  « NATAL SARL offre une réactivité précieuse : chaque demande reçoit une réponse rapide et argumentée. »
+                </p>
+                <p class="mt-4 text-xs uppercase tracking-[0.35em] text-amber-500">
+                  Chef de produit · Marque lifestyle EU
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-secondary py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-10 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Visitez l’atelier</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Notre localisation à Bouhjar (Monastir)
+            </h2>
+            <p class="mx-auto max-w-3xl text-lg text-slate-600">
+              Nous organisons des visites sur site pour découvrir nos lignes de production, rencontrer les équipes et lancer vos
+              projets.
+            </p>
+          </div>
+          <div class="overflow-hidden rounded-3xl shadow-soft">
+            <iframe
+              title="Localisation NATAL SARL"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.275080586236!2d10.86829241184128!3d35.6702281304632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1302110011af09bf%3A0x9783b3424e3fc95d!2sNATAL%20CONF.!5e0!3m2!1sfr!2stn!4v1764089462708!5m2!1sfr!2stn"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="h-96 w-full border-0"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 py-10 text-secondary">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-center md:flex-row md:items-center md:justify-between md:text-left">
+        <div>
+          <p class="text-lg font-semibold uppercase tracking-wide text-white">
+            NATAL SARL
+          </p>
+          <p class="text-sm text-white/70">
+            Route de Lamta Bouhjar · Monastir 5015 · Tunisie
+          </p>
+        </div>
+        <div class="space-y-2 text-sm text-white/70">
+          <a href="mailto:natal@topnet.tn" class="block transition hover:text-white">natal@topnet.tn</a>
+          <a href="tel:+21673434995" class="block transition hover:text-white">+216 73 434 995</a>
+        </div>
+        <p class="text-xs text-white/50">
+          © <span id="current-year"></span> NATAL SARL. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
+

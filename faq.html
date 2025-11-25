@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ | NATAL SARL</title>
+    <meta
+      name="description"
+      content="Questions fréquentes concernant la production textile chez NATAL SARL : délais, quantités, certifications, logistique et services."
+    />
+    <link rel="icon" href="https://www.svgrepo.com/show/343463/thread.svg" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#111827",
+              secondary: "#f8fafc",
+              accent: "#f97316",
+              slate: {
+                950: "#0f172a",
+              },
+            },
+            fontFamily: {
+              sans: ["'Inter'", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 20px 45px -20px rgba(15, 23, 42, 0.55)",
+              outline: "0 1px 0 rgba(255,255,255,0.7) inset",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.08), transparent 55%),
+          radial-gradient(circle at 85% 15%, rgba(15, 23, 42, 0.15), transparent 55%),
+          linear-gradient(180deg, #ffffff 0%, #f5f7fb 55%, #eef2f8 100%);
+      }
+
+      .nav-glass {
+        backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.86);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.4rem;
+        width: 100%;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+        background: linear-gradient(120deg, rgba(249, 115, 22, 0.9), rgba(15, 23, 42, 0.5));
+      }
+
+      .nav-link:is(:hover, :focus-visible)::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 0.55rem 1.35rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #f97316;
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(249, 115, 22, 0.28);
+      }
+
+      .hero-bg {
+        background-image: linear-gradient(
+            120deg,
+            rgba(15, 23, 42, 0.9),
+            rgba(15, 23, 42, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1533056256747-02cb6aed9bb6?auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .accordion-item {
+        border-radius: 22px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.75));
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 1.75rem;
+        box-shadow: 0 20px 45px -25px rgba(15, 23, 42, 0.25);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .accordion-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 28px 55px -30px rgba(15, 23, 42, 0.35);
+      }
+
+      .section-shell {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-shell::before,
+      .section-shell::after {
+        content: "";
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(12px);
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .section-shell::before {
+        inset: 12% auto -30% 65%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+        transform: rotate(28deg);
+      }
+
+      .section-shell::after {
+        inset: auto -25% -30% auto;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(15, 23, 42, 0.12), transparent 70%);
+      }
+
+      .section-shell > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (max-width: 768px) {
+        .nav-link::after {
+          display: none;
+        }
+
+        .section-shell::before,
+        .section-shell::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="font-sans text-primary antialiased" data-page="faq">
+    <header class="nav-glass fixed inset-x-0 top-0 z-40 shadow-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-lg font-semibold text-white shadow-soft"
+            >N</span
+          >
+          <div class="leading-tight">
+            <span class="block text-lg font-semibold uppercase tracking-wide"
+              >NATAL SARL</span
+            >
+            <span class="text-sm text-slate-500">Textiles &amp; habillement</span>
+          </div>
+        </a>
+        <nav>
+          <button
+            id="menu-toggle"
+            class="inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-amber-500 hover:text-amber-500 md:hidden"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+          <ul
+            id="primary-navigation"
+            class="absolute right-6 top-full hidden w-56 flex-col gap-2 rounded-2xl border border-white/40 bg-white/90 p-5 text-sm shadow-lg backdrop-blur md:static md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:border-none md:bg-transparent md:p-0 md:text-base md:shadow-none md:backdrop-blur-none"
+          >
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="home" href="index.html"
+                >Accueil</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="about" href="apropos.html"
+                >À propos</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0"
+                data-page="services"
+                href="produits.html"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="process" href="processus.html"
+                >Processus</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="gallery" href="galerie.html"
+                >Galerie</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="faq" href="faq.html"
+                >FAQ</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="contact" href="contact.html"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mt-24">
+      <section class="hero-bg relative overflow-hidden text-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950/65 via-slate-900/55 to-slate-900/30"></div>
+        <div class="relative mx-auto flex max-w-6xl flex-col gap-8 px-6 py-24 md:py-28">
+          <span
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/80"
+          >
+            FAQ
+          </span>
+          <div class="max-w-3xl space-y-5">
+            <h1 class="text-4xl font-semibold leading-tight md:text-5xl">
+              Réponses aux questions les plus fréquentes sur notre collaboration textile.
+            </h1>
+            <p class="text-lg text-slate-100 md:text-xl">
+              Si vous ne trouvez pas l’information recherchée, notre équipe est disponible pour vous répondre en détail.
+            </p>
+          </div>
+          <a
+            href="contact.html"
+            class="inline-flex w-fit items-center gap-3 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-6 py-3 text-base font-semibold text-white shadow-soft transition hover:scale-105 hover:shadow-lg"
+          >
+            Contacter le support projets
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Production &amp; délais</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Démarrage de projet, quantités et calendrier
+            </h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Quels sont vos délais de production ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Comptez 3 à 6 semaines après validation des prototypes, selon la complexité des modèles et les volumes. Une
+                option de production accélérée est disponible pour les capsules et réassorts urgents (sous réserve de planning).
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Quelles sont les quantités minimales par modèle ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Notre MOQ standard est de 150 pièces par référence. Nous pouvons ajuster ce volume en fonction des matières ou
+                finitions, notamment pour les prototypes et tests marché.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Proposez-vous des services de prototypage ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Oui, nous gérons le patronnage CAO, les toiles, les prototypes tailles de base et grades. Nous organisons des
+                sessions de fitting physiques ou digitales.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Pouvez-vous gérer des collections multi-coloris ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Tout à fait. Notre planification intègre les déclinaisons coloris/objectifs volumes, et nous réalisons des tests
+                solidité pour chaque variante.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Combien de temps nécessite un changement de modèle ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Aujourd’hui, une reconfiguration de ligne demande environ deux jours, incluant réglages machines et validations
+                Armor-Lux. Notre programme Performance 4.0 (équipements rapides, méthode SMED) vise à réduire ce délai à 1,2 jour
+                d’ici 2026.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-secondary py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Qualité &amp; conformité</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Certifications, contrôles et écoresponsabilité
+            </h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Quelles certifications sociales détenez-vous ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                L’atelier respecte les normes tunisiennes et internationales en matière de conditions de travail. Nous disposons
+                d’audits réguliers (SMETA, BSCI selon besoins) et pouvons délivrer les attestations correspondantes.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Proposez-vous des matières écoresponsables ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Oui, via notre réseau de fournisseurs certifiés (OEKO-TEX, GOTS, GRS). Nous sourçons coton bio, lin, Tencel,
+                viscose EcoVero, polyester recyclé… et accompagnons vos démarches RSE.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Comment se déroule le contrôle qualité ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Contrôles matières, inline, pré-livraison et AQL final. Les rapports (photos, vidéos, mesures) sont partagés via
+                le portail client pour validation rapide.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Pouvez-vous fournir des tests laboratoires ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Oui, nous collaborons avec des laboratoires agréés pour réaliser tests chimiques, solidité, inflammabilité,
+                normes enfants, selon vos marchés.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 flex flex-col gap-6 text-center">
+            <span class="badge mx-auto">Logistique &amp; services</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Transport, documentation et accompagnement
+            </h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Gérez-vous la logistique internationale ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Oui. Transport aérien ou maritime, incoterms (FOB, DDP, EXW), préparation documents douaniers, coordination avec
+                vos transitaires ou les nôtres.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Proposez-vous un conditionnement personnalisé ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Nous gérons emballages spécifiques, étiquettes, polybags recyclés, boîtes brandées, packaging retail, kits
+                merchandising.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Comment suivre l’avancement d’une commande ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Via notre portail client : planning de production, jalons, contrôles qualité, photos/vidéos et notifications
+                email.
+              </p>
+            </article>
+            <article class="accordion-item">
+              <h3 class="text-lg font-semibold text-slate-900">
+                Offrez-vous des services additionnels ?
+              </h3>
+              <p class="mt-3 text-sm text-slate-600">
+                Oui : design imprimés, développement accessoires, formation équipes retail, stockage tampon, dropshipping (sur
+                étude).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-slate-950 py-20 text-white">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+            <div class="space-y-6">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/70">
+                Besoin d’aller plus loin ?
+              </span>
+              <h2 class="text-3xl font-semibold md:text-4xl">
+                Nous sommes disponibles pour répondre à toutes vos questions spécifiques.
+              </h2>
+              <p class="text-lg text-white/80">
+                Nos chefs de projet, responsables qualité et experts logistiques se tiennent prêts à préparer avec vous le
+                lancement de votre prochaine collection.
+              </p>
+              <div class="flex flex-col gap-4 text-sm text-white/75 md:flex-row md:items-center">
+                <a href="contact.html" class="inline-flex rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-6 py-3 text-base font-semibold text-white shadow-soft transition hover:scale-105 hover:shadow-lg">
+                  Planifier un appel
+                </a>
+                <a href="mailto:natal@topnet.tn" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 transition hover:gap-3">
+                  Écrire à notre équipe
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <div class="card-outline card-surface bg-white/10 p-8 text-slate-900 shadow-soft">
+              <h3 class="text-2xl font-semibold text-slate-900">Informations directes</h3>
+              <ul class="mt-6 space-y-4 text-sm text-slate-600">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Téléphone : <a href="tel:+21673434995" class="text-amber-500 hover:underline">+216 73 434 995</a></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Email : <a href="mailto:natal@topnet.tn" class="text-amber-500 hover:underline">natal@topnet.tn</a></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Adresse : Route de Lamta Bouhjar, Monastir 5015, Tunisie</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 py-10 text-secondary">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-center md:flex-row md:items-center md:justify-between md:text-left">
+        <div>
+          <p class="text-lg font-semibold uppercase tracking-wide text-white">
+            NATAL SARL
+          </p>
+          <p class="text-sm text-white/70">
+            Route de Lamta Bouhjar · Monastir 5015 · Tunisie
+          </p>
+        </div>
+        <div class="space-y-2 text-sm text-white/70">
+          <a href="mailto:natal@topnet.tn" class="block transition hover:text-white">natal@topnet.tn</a>
+          <a href="tel:+21673434995" class="block transition hover:text-white">+216 73 434 995</a>
+        </div>
+        <p class="text-xs text-white/50">
+          © <span id="current-year"></span> NATAL SARL. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
+

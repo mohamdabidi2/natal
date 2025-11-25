@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>À propos | NATAL SARL</title>
+    <meta
+      name="description"
+      content="Découvrez l’histoire, la mission et les engagements de NATAL SARL, atelier textile basé à Monastir spécialisé dans la confection haut de gamme."
+    />
+    <link rel="icon" href="https://www.svgrepo.com/show/343463/thread.svg" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#111827",
+              secondary: "#f8fafc",
+              accent: "#f97316",
+              slate: {
+                950: "#0f172a",
+              },
+            },
+            fontFamily: {
+              sans: ["'Inter'", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 20px 45px -20px rgba(15, 23, 42, 0.55)",
+              outline: "0 1px 0 rgba(255,255,255,0.7) inset",
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.08), transparent 55%),
+          radial-gradient(circle at 85% 15%, rgba(15, 23, 42, 0.15), transparent 55%),
+          linear-gradient(180deg, #ffffff 0%, #f5f7fb 55%, #eef2f8 100%);
+      }
+
+      .nav-glass {
+        backdrop-filter: blur(16px);
+        background: rgba(255, 255, 255, 0.86);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      .nav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.4rem;
+        width: 100%;
+        height: 2px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+        background: linear-gradient(120deg, rgba(249, 115, 22, 0.9), rgba(15, 23, 42, 0.5));
+      }
+
+      .nav-link:is(:hover, :focus-visible)::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 0.55rem 1.35rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: #f97316;
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(249, 115, 22, 0.28);
+      }
+
+      .hero-bg {
+        background-image: linear-gradient(
+            120deg,
+            rgba(15, 23, 42, 0.9),
+            rgba(15, 23, 42, 0.65)
+          ),
+          url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .card-surface {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.75));
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 22px;
+      }
+
+      .card-outline {
+        position: relative;
+        border-radius: 24px;
+        isolation: isolate;
+      }
+
+      .card-outline::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(120deg, rgba(249, 115, 22, 0.65), rgba(15, 23, 42, 0.35));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+                mask-composite: exclude;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 1.6rem;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(249, 115, 22, 0.6), rgba(15, 23, 42, 0.2));
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 4.5rem;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: 1.1rem;
+        top: 0.25rem;
+        height: 1.1rem;
+        width: 1.1rem;
+        border-radius: 9999px;
+        background: radial-gradient(circle, #f97316 0%, #fb923c 55%, rgba(249, 115, 22, 0.5) 100%);
+        box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.2);
+      }
+
+      .section-shell {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-shell::before,
+      .section-shell::after {
+        content: "";
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(12px);
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .section-shell::before {
+        inset: 10% auto -35% 65%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+        transform: rotate(28deg);
+      }
+
+      .section-shell::after {
+        inset: auto -25% -30% auto;
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, rgba(15, 23, 42, 0.12), transparent 70%);
+      }
+
+      .section-shell > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (max-width: 768px) {
+        .nav-link::after {
+          display: none;
+        }
+
+        .timeline::before {
+          left: 0.9rem;
+        }
+
+        .timeline-item {
+          padding-left: 3.5rem;
+        }
+
+        .section-shell::before,
+        .section-shell::after {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="font-sans text-primary antialiased" data-page="about">
+    <header class="nav-glass fixed inset-x-0 top-0 z-40 shadow-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <span
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-lg font-semibold text-white shadow-soft"
+            >N</span
+          >
+          <div class="leading-tight">
+            <span class="block text-lg font-semibold uppercase tracking-wide"
+              >NATAL SARL</span
+            >
+            <span class="text-sm text-slate-500">Textiles &amp; habillement</span>
+          </div>
+        </a>
+        <nav>
+          <button
+            id="menu-toggle"
+            class="inline-flex items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-primary shadow-sm transition hover:border-amber-500 hover:text-amber-500 md:hidden"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+          >
+            Menu
+          </button>
+          <ul
+            id="primary-navigation"
+            class="absolute right-6 top-full hidden w-56 flex-col gap-2 rounded-2xl border border-white/40 bg-white/90 p-5 text-sm shadow-lg backdrop-blur md:static md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:border-none md:bg-transparent md:p-0 md:text-base md:shadow-none md:backdrop-blur-none"
+          >
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="home" href="index.html"
+                >Accueil</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="about" href="apropos.html"
+                >À propos</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0"
+                data-page="services"
+                href="produits.html"
+                >Services</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="process" href="processus.html"
+                >Processus</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="gallery" href="galerie.html"
+                >Galerie</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="faq" href="faq.html"
+                >FAQ</a
+              >
+            </li>
+            <li>
+              <a class="nav-link rounded-lg px-3 py-2 text-sm md:px-0 md:py-0" data-page="contact" href="contact.html"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mt-24">
+      <section class="hero-bg relative overflow-hidden text-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950/65 via-slate-900/55 to-slate-900/30"></div>
+        <div class="relative mx-auto flex max-w-6xl flex-col gap-8 px-6 py-24 md:py-28">
+          <span
+            class="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/80"
+          >
+            Qui sommes-nous ?
+          </span>
+          <div class="max-w-3xl space-y-5">
+            <h1 class="text-4xl font-semibold leading-tight md:text-5xl">
+              Une maison textile indépendante, partenaire historique d’Armor-Lux.
+            </h1>
+            <p class="text-lg text-slate-100 md:text-xl">
+              À Bouhjar, dans le gouvernorat de Monastir, nous produisons chaque mois 10&nbsp;000 pièces de prêt-à-porter
+              (jeans, workwear, robes, enfants) pour répondre aux exigences techniques et calendaires de nos clients français.
+            </p>
+          </div>
+          <div class="grid gap-4 pt-4 text-sm md:grid-cols-3 md:text-base">
+            <div class="rounded-2xl border border-white/20 bg-white/10 p-5 shadow-inner">
+              <p class="text-xs uppercase tracking-[0.3em] text-white/60">Création</p>
+              <p class="mt-2 text-2xl font-semibold text-white">2000</p>
+              <p class="mt-2 text-white/70">Implantation à Bouhjar (Monastir) et lancement des premières lignes prêt-à-porter.</p>
+            </div>
+            <div class="rounded-2xl border border-white/20 bg-white/10 p-5 shadow-inner">
+              <p class="text-xs uppercase tracking-[0.3em] text-white/60">Expertise</p>
+              <p class="mt-2 text-2xl font-semibold text-white">120 collaborateurs</p>
+              <p class="mt-2 text-white/70">Modélistes, techniciens, contrôleurs qualité, chefs d’atelier dédiés.</p>
+            </div>
+            <div class="rounded-2xl border border-white/20 bg-white/10 p-5 shadow-inner">
+              <p class="text-xs uppercase tracking-[0.3em] text-white/60">Engagement</p>
+              <p class="mt-2 text-2xl font-semibold text-white">100% traçabilité</p>
+              <p class="mt-2 text-white/70">Suivi digital de la coupe à l’expédition, audits réguliers et conformité sociale.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div class="space-y-6">
+              <span class="badge">Notre mission</span>
+              <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+                Offrir aux marques un partenaire textile d’exception, attentif à chaque détail.
+              </h2>
+              <p class="text-lg text-slate-600">
+                Nous accompagnons Armor-Lux et les marques partenaires avec une communication claire, une adaptation rapide aux
+                changements de modèles et un plan d’investissement continu pour rester compétitifs.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Co-construction des collections et des plannings de reconfiguration de lignes.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Cadencement des productions pour les livraisons Armor-Lux et vos deadlines retail.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Reporting hebdomadaire, indicateurs de changement rapide et suivi des gains de productivité.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card-outline card-surface p-8 shadow-soft">
+              <h3 class="text-2xl font-semibold text-slate-900">Nos valeurs fondamentales</h3>
+              <div class="mt-6 space-y-5 text-sm text-slate-600">
+                <div class="flex gap-4">
+                  <span class="text-2xl font-semibold text-amber-500">1.</span>
+                  <div>
+                    <p class="font-semibold text-slate-900">Précision</p>
+                    <p class="mt-1">
+                      Chaque pièce est contrôlée, chaque couture vérifiée, chaque finition alignée avec vos standards.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="text-2xl font-semibold text-amber-500">2.</span>
+                  <div>
+                    <p class="font-semibold text-slate-900">Engagement</p>
+                    <p class="mt-1">
+                      Nous respectons nos délais, nos promesses et les conditions de travail conformes aux normes internationales.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="text-2xl font-semibold text-amber-500">3.</span>
+                  <div>
+                    <p class="font-semibold text-slate-900">Innovation</p>
+                    <p class="mt-1">
+                      Nous investissons dans les technologies (CAO, impression numérique, traçabilité) pour offrir plus de valeur.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-secondary py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-12 space-y-5">
+            <span class="badge">Notre histoire</span>
+            <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+              Un atelier qui a grandi avec ses partenaires
+            </h2>
+            <p class="max-w-3xl text-lg text-slate-600">
+              De l’atelier familial aux lignes de production internationales, nous avons bâti notre réputation sur la rigueur
+              et la proximité avec nos clients.
+            </p>
+          </div>
+          <div class="relative timeline space-y-8">
+            <div class="timeline-item card-surface p-6 shadow-sm">
+              <span class="timeline-dot"></span>
+              <p class="text-sm font-semibold uppercase tracking-wide text-amber-500">2000</p>
+              <h3 class="mt-2 text-xl font-semibold text-slate-900">Création à Bouhjar</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Naissance de NATAL Confection et mise en place des premières équipes jeans, workwear et mode enfant.
+              </p>
+            </div>
+            <div class="timeline-item card-surface p-6 shadow-sm">
+              <span class="timeline-dot"></span>
+              <p class="text-sm font-semibold uppercase tracking-wide text-amber-500">2008</p>
+              <h3 class="mt-2 text-xl font-semibold text-slate-900">Alliance avec Armor-Lux</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Signature du contrat d’export 100&nbsp;% vers la France, montée en cadence à 10&nbsp;000 pièces mensuelles.
+              </p>
+            </div>
+            <div class="timeline-item card-surface p-6 shadow-sm">
+              <span class="timeline-dot"></span>
+              <p class="text-sm font-semibold uppercase tracking-wide text-amber-500">2016</p>
+              <h3 class="mt-2 text-xl font-semibold text-slate-900">Industrialisation agile</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Digitalisation du patronage, cellule changement rapide pour suivre les modèles multiples d’Armor-Lux.
+              </p>
+            </div>
+            <div class="timeline-item card-surface p-6 shadow-sm">
+              <span class="timeline-dot"></span>
+              <p class="text-sm font-semibold uppercase tracking-wide text-amber-500">2024+</p>
+              <h3 class="mt-2 text-xl font-semibold text-slate-900">Programme Performance 4.0</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Investissements machines, lean manufacturing et automatisation pour gagner 2 jours par changement de modèle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div class="card-outline card-surface p-8 shadow-soft">
+              <span class="badge">Infrastructure</span>
+              <h2 class="mt-5 text-3xl font-semibold text-slate-950 md:text-4xl">
+                Un site de production structuré pour la qualité et la flexibilité
+              </h2>
+              <ul class="mt-8 space-y-4 text-sm text-slate-600">
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>
+                    <strong>Unité coupe &amp; CAO :</strong> parc automatisé Gerber et Lectra, optimisation matière, traçabilité.
+                  </span>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>
+                    <strong>Lignes de montage modulaires :</strong> dédiées aux séries courtes ou longues avec équipes spécialisées.
+                  </span>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>
+                    <strong>Pôle finitions &amp; embellissements :</strong> broderie, impression numérique, pressings, contrôle final.
+                  </span>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>
+                    <strong>Logistique intégrée :</strong> conditionnement personnalisé, documentation export, réseau transitaires.
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid gap-6 md:grid-cols-2">
+              <div class="h-full rounded-3xl bg-cover bg-center shadow-soft" style="background-image: url('https://images.unsplash.com/photo-1537832816519-689ad163238b?auto=format&fit=crop&w=900&q=80')"></div>
+              <div class="grid gap-6">
+                <div class="h-64 rounded-3xl bg-cover bg-center shadow-soft" style="background-image: url('https://images.unsplash.com/photo-1511295742361-3d3c7b89a0c9?auto=format&fit=crop&w=900&q=80')"></div>
+                <div class="card-outline card-surface p-6 shadow-sm text-sm text-slate-600">
+                  <p>
+                    « Nos équipes suivent une démarche d’amélioration continue : audits internes, formations régulières et
+                    programmes de co-développement avec nos clients. »
+                  </p>
+                  <p class="mt-4 text-xs uppercase tracking-[0.35em] text-amber-500">
+                    Amel · Responsable qualité NATAL SARL
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-slate-950 py-20 text-white">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+            <div class="space-y-6">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em] text-white/70">
+                Durabilité
+              </span>
+              <h2 class="text-3xl font-semibold md:text-4xl">
+                Agir pour une mode responsable et respectueuse des équipes
+              </h2>
+              <p class="text-lg text-white/80">
+                Nous alignons nos pratiques avec les standards internationaux : conditions de travail, traçabilité, réduction
+                des déchets et énergies propres.
+              </p>
+              <ul class="grid gap-4 text-sm text-white/75 md:grid-cols-2">
+                <li class="rounded-2xl border border-white/15 bg-white/10 p-5">
+                  <strong>Certifications sociales</strong>
+                  <p class="mt-2 text-white/70">
+                    Audits réguliers, rémunérations justes, formations &amp; sécurité au travail renforcée.
+                  </p>
+                </li>
+                <li class="rounded-2xl border border-white/15 bg-white/10 p-5">
+                  <strong>Gestion des matières</strong>
+                  <p class="mt-2 text-white/70">
+                    Solutions de revalorisation, suivi des chutes et sourcing de tissus recyclés ou bio.
+                  </p>
+                </li>
+                <li class="rounded-2xl border border-white/15 bg-white/10 p-5">
+                  <strong>Énergie optimisée</strong>
+                  <p class="mt-2 text-white/70">
+                    Équipements à faible consommation, éclairage LED, plan de réduction d’empreinte carbone.
+                  </p>
+                </li>
+                <li class="rounded-2xl border border-white/15 bg-white/10 p-5">
+                  <strong>Solidarité locale</strong>
+                  <p class="mt-2 text-white/70">
+                    Programmes d’insertion, partenariats éducatifs et mécénat régional.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <div class="card-outline card-surface bg-white/10 p-8 text-slate-900 shadow-soft">
+              <h3 class="text-2xl font-semibold text-slate-900">Une équipe engagée</h3>
+              <p class="mt-4 text-sm text-slate-600">
+                De la direction aux chefs d’atelier, chaque collaborateur partage la même exigence : offrir à nos partenaires une
+                expérience fluide et un produit irréprochable.
+              </p>
+              <ul class="mt-6 space-y-3 text-sm text-slate-600">
+                <li class="flex items-start gap-3 rounded-2xl bg-white/80 p-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Comité innovation pour piloter les projets R&amp;D, matières et digitalisation.</span>
+                </li>
+                <li class="flex items-start gap-3 rounded-2xl bg-white/80 p-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Programme de formation continue : modélisme 3D, nouvelles finitions, lean management.</span>
+                </li>
+                <li class="flex items-start gap-3 rounded-2xl bg-white/80 p-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Équipe relation clients multilingue pour accompagner les marques européennes et MENA.</span>
+                </li>
+              </ul>
+              <a
+                href="contact.html"
+                class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-amber-500 transition hover:gap-3"
+              >
+                Echanger avec nos équipes
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell bg-secondary py-20">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+            <div class="space-y-6">
+              <span class="badge">Prêts à collaborer</span>
+              <h2 class="text-3xl font-semibold text-slate-950 md:text-4xl">
+                Construisons ensemble votre prochaine collection
+              </h2>
+              <p class="text-lg text-slate-600">
+                Nos chefs de projet sont disponibles pour organiser un échange, présenter l’atelier et discuter de vos besoins
+                en production textile.
+              </p>
+              <div class="flex flex-col gap-4 text-sm text-slate-600 md:flex-row md:items-center">
+                <a href="contact.html" class="inline-flex rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 px-6 py-3 text-base font-semibold text-white shadow-soft transition hover:scale-105 hover:shadow-lg">
+                  Planifier un rendez-vous
+                </a>
+                <a href="produits.html" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 transition hover:gap-3">
+                  Découvrir nos services
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <div class="card-outline card-surface p-8 shadow-soft">
+              <h3 class="text-2xl font-semibold text-slate-900">Informations clés</h3>
+              <ul class="mt-6 space-y-4 text-sm text-slate-600">
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Adresse : Route de Lamta Bouhjar, Monastir 5015, Tunisie</span>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Téléphone : <a href="tel:+21673434995" class="text-amber-500 hover:underline">+216 73 434 995</a></span>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Email : <a href="mailto:natal@topnet.tn" class="text-amber-500 hover:underline">natal@topnet.tn</a></span>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="mt-1 h-2 w-2 rounded-full bg-amber-500"></span>
+                  <span>Horaires : lundi-vendredi · 8h30 - 18h00</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-950 py-10 text-secondary">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-center md:flex-row md:items-center md:justify-between md:text-left">
+        <div>
+          <p class="text-lg font-semibold uppercase tracking-wide text-white">
+            NATAL SARL
+          </p>
+          <p class="text-sm text-white/70">
+            Route de Lamta Bouhjar · Monastir 5015 · Tunisie
+          </p>
+        </div>
+        <div class="space-y-2 text-sm text-white/70">
+          <a href="mailto:natal@topnet.tn" class="block transition hover:text-white">natal@topnet.tn</a>
+          <a href="tel:+21673434995" class="block transition hover:text-white">+216 73 434 995</a>
+        </div>
+        <p class="text-xs text-white/50">
+          © <span id="current-year"></span> NATAL SARL. Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
+
